@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radhika Tenoria | Spiritual Mindset & Lifestyle</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            /* Color Palette: Onion Pink & White */
+            --onion-pink-light: #F9EEEE;   /* Very pale background pink */
+            --onion-pink-med: #E8D0D0;     /* Card backgrounds */
+            --onion-pink-deep: #BFA6A6;    /* Buttons and Accents */
+            --text-main: #5D4E4E;          /* Soft Brown-Grey for text */
+            --white: #FFFFFF;
+            --success-green: #4CAF50;
+            --play-btn-color: rgba(255, 255, 255, 0.9);
+            --shadow: 0 10px 25px rgba(93, 78, 78, 0.08);
+            --footer-bg: #554444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        body {
+            background-color: var(--onion-pink-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-main);
+        }
+
+        /* UPDATED: Styles apply to both buttons and anchor tags (links) */
+        .nav-links button, 
+        .nav-links a.nav-item {
+            background: none;
+            border: none;
+            margin-left: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--text-main);
+            font-family: 'Helvetica Neue', sans-serif;
+            transition: color 0.3s;
+            text-decoration: none; /* Removes underline from links */
+            display: inline-block;
+        }
+
+        .nav-links button:hover,
+        .nav-links a.nav-item:hover {
+            color: var(--onion-pink-deep);
+        }
+
+        .cta-btn {
+            background-color: var(--onion-pink-deep) !important; /* Force background */
+            color: var(--black) !important;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(191, 166, 166, 0.4);
+            transition: transform 0.2s ease, background-color 0.3s;
+            font-family: 'Helvetica Neue', sans-serif;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            background-color: #a88f8f !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, var(--white) 0%, var(--onion-pink-light) 100%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+            color: var(--text-main);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 650px;
+            margin: 0 auto 2.5rem auto;
+            color: #7A6B6B;
+            font-style: italic;
+        }
+
+        /* Video Carousel Section */
+        .video-section {
+            padding: 5rem 5%;
+            background-color: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.2rem;
+            color: var(--text-main);
+            font-weight: 400;
+        }
+
+        .carousel-container {
+            position: relative;
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .carousel-track-container {
+            overflow: hidden;
+            width: 100%;
+            padding: 20px 0;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            gap: 25px;
+            padding-left: 0;
+        }
+
+        .video-card {
+            min-width: 320px;
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            list-style: none;
+            border: 1px solid var(--onion-pink-light);
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(93, 78, 78, 0.12);
+        }
+
+        .video-thumbnail-wrapper {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .video-thumbnail-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .video-card:hover .video-thumbnail-wrapper img {
+            transform: scale(1.05);
+        }
+
+        /* Play Button Overlay */
+        .play-button-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background-color: var(--play-btn-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .play-button-overlay::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 0;
+            border-left: 18px solid var(--onion-pink-deep);
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            margin-left: 5px;
+        }
+
+        .video-thumbnail-wrapper:hover .play-button-overlay {
+            transform: translate(-50%, -50%) scale(1.1);
+            background-color: #fff;
+        }
+
+        .video-info {
+            padding: 20px;
+        }
+
+        .video-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            font-family: 'Helvetica Neue', sans-serif;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--white);
+            color: var(--onion-pink-deep);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1px solid var(--onion-pink-med);
+            cursor: pointer;
+            z-index: 10;
+            font-size: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .carousel-btn:hover {
+            background-color: var(--onion-pink-deep);
+            color: var(--white);
+            border-color: var(--onion-pink-deep);
+        }
+
+        .btn-left { left: -25px; }
+        .btn-right { right: -25px; }
+
+        /* Mentorship Section */
+        .mentorship {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 5rem 10%;
+            align-items: center;
+            background-color: var(--onion-pink-med);
+            border-radius: 0; 
+        }
+
+        .mentorship-text {
+            flex: 1;
+            padding-right: 3rem;
+        }
+        
+        .mentorship-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .mentorship-card {
+            flex: 0 0 350px;
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 4rem 2rem 3rem;
+            background-color: var(--footer-bg);
+            color: var(--onion-pink-light);
+            font-family: sans-serif;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            color: var(--onion-pink-light);
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background-color: var(--onion-pink-deep);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        /* --- MODAL SHARED STYLES --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(60, 50, 50, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Video Modal Specific */
+        .video-modal-content {
+            width: 90%;
+            max-width: 900px;
+            position: relative;
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        /* Booking Modal Specific */
+        .booking-modal-content {
+            width: 90%;
+            max-width: 500px;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            font-family: 'Helvetica Neue', sans-serif;
+        }
+
+        .booking-title {
+            font-size: 1.8rem;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .booking-info {
+            background: var(--onion-pink-light);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .phone-display {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--text-main);
+            margin: 0.5rem 0;
+            letter-spacing: 1px;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .btn-copy, .btn-whatsapp {
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .btn-copy {
+            background-color: #E0E0E0;
+            color: #333;
+        }
+        .btn-copy:hover { background-color: #d0d0d0; }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-whatsapp:hover { background-color: #1ebc57; transform: translateY(-1px); }
+
+        .disclaimer {
+            font-size: 0.8rem;
+            color: #887;
+            margin-top: 1.5rem;
+            font-style: italic;
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: #aaa;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+        .close-modal:hover { color: var(--text-main); }
+        
+        /* Video Close Button specific override */
+        .video-modal-content .close-modal {
+            top: -40px;
+            right: 0;
+            color: white;
+        }
+
+        iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .mentorship { padding: 3rem 5%; flex-direction: column; }
+            .mentorship-text { padding-right: 0; margin-bottom: 2rem; text-align: center; }
+            .carousel-btn { width: 35px; height: 35px; font-size: 1rem; }
+            .btn-left { left: -10px; }
+            .btn-right { right: -10px; }
+            .action-row { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Radhika Tenoria</div>
+        <div class="nav-links">
+            <button onclick="document.getElementById('videos').scrollIntoView({behavior: 'smooth'})">Videos</button>
+            
+            <a href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7410988000756822016" 
+               target="_blank" 
+               class="nav-item" 
+               title="Subscribe to Elevated Living by Radhika Tenoria">
+               Newsletter
+            </a>
+            
+            <button onclick="document.getElementById('mentorship').scrollIntoView({behavior: 'smooth'})" class="cta-btn">Mentorship</button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Embrace Your Lifestyle</h1>
+        <p>"The journey to your higher self begins with a single moment of silence."</p>
+        <button class="cta-btn" style="font-size:1.1rem; padding: 15px 35px;" onclick="document.getElementById('mentorship').scrollIntoView({behavior: 'smooth'})">Start Your Transformation</button>
+    </header>
+
+    <section id="videos" class="video-section">
+        <h2 class="section-title">Latest Wisdom & Routines</h2>
+        
+        <div class="carousel-container">
+            <button class="carousel-btn btn-left" id="prevBtn">&#10094;</button>
+            
+            <div class="carousel-track-container">
+                <ul class="carousel-track" id="track">
+                    </ul>
+            </div>
+
+            <button class="carousel-btn btn-right" id="nextBtn">&#10095;</button>
+        </div>
+    </section>
+
+    <section id="mentorship" class="mentorship">
+        <div class="mentorship-text">
+            <h2>1-on-1 Mentorship</h2>
+            <p><strong>Guidance tailored to your spirit.</strong></p>
+            <p style="margin-top: 1rem;">Whether you are looking to build a Brahmamuhurtha routine, release past blocks, or find your inner voice, I am here to guide you.</p>
+        </div>
+        <div class="mentorship-card">
+            <h3 style="margin-bottom: 10px; color: var(--text-main);">Personal Session</h3>
+            <p style="margin-bottom: 20px; color: #887;">30 Minutes | Voice Call/Chat</p>
+            <button id="bookNowBtn" class="cta-btn" style="width: 100%;">Book Now</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-icons">
+            <a href="http://www.youtube.com/@RadhikaSpeaks" target="_blank" class="social-link" aria-label="YouTube">
+                <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/radhikatenoria/" target="_blank" class="social-link" aria-label="Instagram">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/radhikatenoria/" target="_blank" class="social-link" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+        </div>
+        <p class="copyright">&copy; 2026 Radhika Tenoria. Transform Your Life.</p>
+    </footer>
+
+    <div class="modal-overlay" id="videoModal">
+        <div class="video-modal-content">
+            <span class="close-modal" onclick="closeVideo()">&times;</span>
+            <div id="videoPlayerContainer"></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="bookingModal">
+        <div class="booking-modal-content">
+            <span class="close-modal" onclick="closeBooking()">&times;</span>
+            
+            <h3 class="booking-title">Connect for Mentorship</h3>
+            
+            <div class="booking-info">
+                <p style="color:#5D4E4E; margin-bottom: 5px;">Radhika Tenoria - Your Helping Hand</p>
+                <div class="phone-display" id="phoneNumber">+91 8750411259</div>
+                <p style="font-size: 0.9rem; color: #887;">(India Standard Time)</p>
+            </div>
+
+            <div class="action-row">
+                <a href="https://wa.me/918750411259" target="_blank" class="btn-whatsapp">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.017-1.04 2.479 0 1.462 1.065 2.876 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    Chat on WhatsApp
+                </a>
+                
+                <button class="btn-copy" onclick="copyNumber()">
+                    <span id="copyText">Copy Number</span>
+                </button>
+            </div>
+
+            <div class="disclaimer">
+                <p><strong>Professional Note:</strong> Please text only for mentorship inquiries. Voice calls will not be attended.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+
+        // 1. VIDEO DATA
+        const videos = [
+            { id: 'NqXVsMZiI9U', title: 'From Bad Luck to Success: Understanding the Laws of Karma' },
+            { id: 'qZx86_qSuBw', title: 'Give Me 59 Seconds to Remove Your Fear of Failure Forever' },
+            { id: '8BybirtPHBU', title: 'How to Change Your Life in 2026 | Bhagavad Gita Chapter 7' },
+            { id: 'KfnAF6FYqJg', title: 'How I Manage Stress Through Bhagavad Gita | Chapter 5' },
+            { id: 'qizvuI6emHQ', title: '4:00 AM: What I Actually Do (Raw Brahmamuhurtha Routine)' },
+            { id: '1UtGaTbAQHE', title: 'I Tried A 7-Day Spirit Reset Program' },
+            { id: 'LPQkCCS0kzo', title: 'How Chanting (Naam Jap) Changed My Life Forever' },
+            { id: 'yehW6sUbexo', title: 'How NAAM JAAP Completely Changed My Life in 30 Days' },
+            { id: 'SVdQNOuilnY', title: 'If You’re Feeling Lost, Try This for 21 Days (Hanuman Chalisa)' }
+        ];
+
+        const track = document.getElementById('track');
+        const videoModal = document.getElementById('videoModal');
+        const bookingModal = document.getElementById('bookingModal');
+        const videoPlayerContainer = document.getElementById('videoPlayerContainer');
+
+        // 2. GENERATE VIDEO CARDS
+        videos.forEach(video => {
+            const li = document.createElement('li');
+            li.classList.add('video-card');
+            const thumbUrl = `https://img.youtube.com/vi/${video.id}/hqdefault.jpg`;
+            
+            li.innerHTML = `
+                <div class="video-thumbnail-wrapper" onclick="playVideo('${video.id}')">
+                    <img src="${thumbUrl}" alt="${video.title}" loading="lazy">
+                    <div class="play-button-overlay"></div> </div>
+                <div class="video-info">
+                    <div class="video-title">${video.title}</div>
+                </div>
+            `;
+            track.appendChild(li);
+        });
+
+        // 3. CAROUSEL CONTROLS
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const cardWidth = 345;
+
+        nextBtn.addEventListener('click', () => {
+            track.parentElement.scrollBy({ left: cardWidth, behavior: 'smooth' });
+        });
+
+        prevBtn.addEventListener('click', () => {
+            track.parentElement.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+        });
+
+        // 4. VIDEO MODAL FUNCTIONS
+        function playVideo(id) {
+            videoModal.style.display = 'flex';
+            videoPlayerContainer.innerHTML = `
+                <iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            `;
+        }
+
+        function closeVideo() {
+            videoModal.style.display = "none";
+            videoPlayerContainer.innerHTML = '';
+        }
+
+        // 5. BOOKING MODAL & BACKEND LOGIC
+        const bookNowBtn = document.getElementById('bookNowBtn');
+        const copyTextSpan = document.getElementById('copyText');
+        const phoneNumber = "+91 8750411259";
+
+        // Event Listener for the "Book Now" button
+        bookNowBtn.addEventListener('click', () => {
+            bookingModal.style.display = 'flex';
+        });
+
+        function closeBooking() {
+            bookingModal.style.display = "none";
+            // Reset copy button text after closing
+            setTimeout(() => {
+                copyTextSpan.innerText = "Copy Number";
+                copyTextSpan.parentElement.style.background = "#E0E0E0";
+                copyTextSpan.parentElement.style.color = "#333";
+            }, 500);
+        }
+
+        // Backend Logic: Clipboard API
+        function copyNumber() {
+            navigator.clipboard.writeText(phoneNumber).then(() => {
+                // Success UI Feedback
+                copyTextSpan.innerText = "Copied!";
+                copyTextSpan.parentElement.style.background = "#4CAF50"; // Success Green
+                copyTextSpan.parentElement.style.color = "#FFF";
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                copyTextSpan.innerText = "Try Manually";
+            });
+        }
+
+        // 6. GLOBAL CLICK TO CLOSE MODALS
+        window.onclick = function(event) {
+            if (event.target == videoModal) {
+                closeVideo();
+            }
+            if (event.target == bookingModal) {
+                closeBooking();
+            }
+        }
+    </script>
+</body>
+</html>
